@@ -31,6 +31,7 @@
 		"prettier": "^3"
 	},
 	"optionalDependencies": {
+		"prettier-plugin-jsdoc": "^1.8.1",
 		"prettier-plugin-tailwindcss": "^0.6.9"
 	}
 }

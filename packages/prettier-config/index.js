@@ -7,6 +7,14 @@ try {
 	optionalPlugins.push(twcss);
 } catch (_) {}
 
+// Combines `@trivago/prettier-plugin-sort-imports` and `prettier-plugin-jsdoc`, which can't
+// coexist when both simply loaded as plugins (see sort-jsdoc.js for why).
+let sortImportsPlugin = require('@trivago/prettier-plugin-sort-imports');
+
+try {
+	sortImportsPlugin = require('./sort-jsdoc');
+} catch (_) {}
+
 module.exports = {
 	tabWidth: 2,
 	useTabs: true,
@@ -36,7 +44,7 @@ module.exports = {
 	importOrderSortSpecifiers: true,
 	...optionalSettings,
 	plugins: [
-		require('@trivago/prettier-plugin-sort-imports'),
+		sortImportsPlugin,
 		require('prettier-plugin-packagejson'),
 		...optionalPlugins,
 	],
