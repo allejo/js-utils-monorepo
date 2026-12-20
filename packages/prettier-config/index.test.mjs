@@ -1,3 +1,8 @@
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
 import { expect } from 'chai';
 import dedent from 'dedent';
 import * as prettier from 'prettier';
@@ -39,5 +44,19 @@ describe('Expected Prettier output', () => {
 		});
 
 		expect(actual.trim()).to.equal(expected.trim());
+	});
+});
+
+describe('cli add-template-files', () => {
+	it('creates missing files and keeps existing ones', () => {
+		const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pc-'));
+		const run = () =>
+			execFileSync('node', [path.resolve('cli.js'), 'add-template-files'], { cwd: dir });
+
+		fs.writeFileSync(path.join(dir, '.editorconfig'), 'custom');
+		run();
+
+		expect(fs.readFileSync(path.join(dir, '.editorconfig'), 'utf8')).to.equal('custom');
+		expect(fs.existsSync(path.join(dir, '.prettierignore'))).to.equal(true);
 	});
 });

@@ -12,6 +12,9 @@
 	},
 	"license": "MIT",
 	"author": "Vladimir \"allejo\" Jimenez",
+	"bin": {
+		"prettier-config": "./cli.js"
+	},
 	"main": "index.js",
 	"scripts": {
 		"format": "prettier --write .",
