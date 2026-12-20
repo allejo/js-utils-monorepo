@@ -34,6 +34,12 @@ module.exports = {
 	importOrderParserPlugins: ['importAssertions', 'jsx', 'typescript'],
 	importOrderSeparation: true,
 	importOrderSortSpecifiers: true,
+	overrides: [
+		{
+			files: ['*.json', '*.yml', '*.yaml'],
+			options: { useTabs: false, tabWidth: 2 },
+		},
+	],
 	...optionalSettings,
 	plugins: [
 		require('@trivago/prettier-plugin-sort-imports'),

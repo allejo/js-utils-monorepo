@@ -13,6 +13,9 @@ charset = utf-8
 insert_final_newline = true
 trim_trailing_whitespace = true
 
+[*.{json,yml,yaml}]
+indent_style = space
+
 [*.md]
 trim_trailing_whitespace = false
 `,
