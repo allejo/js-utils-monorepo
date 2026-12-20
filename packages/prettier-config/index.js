@@ -1,13 +1,16 @@
+import sortImports from '@trivago/prettier-plugin-sort-imports';
+import packageJson from 'prettier-plugin-packagejson';
+
 const optionalPlugins = [];
 const optionalSettings = {};
 
 try {
-	const twcss = require('prettier-plugin-tailwindcss');
+	const twcss = await import('prettier-plugin-tailwindcss');
 
 	optionalPlugins.push(twcss);
 } catch (_) {}
 
-module.exports = {
+export default {
 	tabWidth: 2,
 	useTabs: true,
 	singleQuote: true,
@@ -34,10 +37,16 @@ module.exports = {
 	importOrderParserPlugins: ['importAssertions', 'jsx', 'typescript'],
 	importOrderSeparation: true,
 	importOrderSortSpecifiers: true,
+	overrides: [
+		{
+			files: ['*.json', '*.yml', '*.yaml'],
+			options: { useTabs: false, tabWidth: 2 },
+		},
+	],
 	...optionalSettings,
 	plugins: [
-		require('@trivago/prettier-plugin-sort-imports'),
-		require('prettier-plugin-packagejson'),
+		sortImports,
+		packageJson,
 		...optionalPlugins,
 	],
 };
